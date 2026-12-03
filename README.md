@@ -291,6 +291,7 @@ Additional support features:
 - ✅ [Morph Embedding](https://go-client.chromadb.dev/embeddings/#morph) Support
 - ✅ [Perplexity Embedding](https://go-client.chromadb.dev/embeddings/#perplexity) Support
 - ✅ [OpenRouter Embedding](https://go-client.chromadb.dev/embeddings/#openrouter) Support (access 200+ models via unified API)
+- ✅ [AssetFeed Embedding](https://go-client.chromadb.dev/embeddings/#assetfeed) Support
 
 **Sparse & Specialized Embedding Functions:**
 
@@ -306,6 +307,7 @@ The Chroma Go client supports Reranking functions:
 - ✅ [Jina AI](https://go-client.chromadb.dev/rerankers/#jina-ai-reranker)
 - ✅ [HuggingFace Embedding Inference Server Reranker](https://go-client.chromadb.dev/rerankers/#hfei-Reranker)
 - ✅ [Together AI](https://go-client.chromadb.dev/rerankers/#together-ai-reranker)
+- ✅ [AssetFeed](https://go-client.chromadb.dev/rerankers/#assetfeed-reranker)
 
 ## Schema Quickstart
 

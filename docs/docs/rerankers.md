@@ -56,6 +56,7 @@ result := rerankings.FromText("some text")
 - Jina AI - ✅
 - HuggingFace Text Embedding Inference - ✅
 - Together AI - ✅
+- AssetFeed - ✅
 - HuggingFace Inference API - coming soon
 
 ### Cohere Reranker
@@ -137,6 +138,48 @@ func main() {
 		fmt.Printf("Error reranking: %s \n", err)
 	}
 
+	for _, rs := range res[rf.ID()] {
+		fmt.Printf("Rank: %f, Index: %d\n", rs.Rank, rs.Index)
+	}
+}
+```
+
+### AssetFeed Reranker
+
+To use AssetFeed reranking, you will need an [API key](https://assetfeed.com/api-keys). See [pricing](https://assetfeed.com/pricing) and the [model page](https://assetfeed.com/models/reranker).
+
+The default model is `assetfeed/assetfeed-rerank-v1`. A request takes up to 100 documents; `Rerank` returns an error for longer lists. `WithTopN` is clamped to the number of documents sent. The API key is read from `ASSETFEED_API_KEY` with `WithEnvAPIKey`.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/amikos-tech/chroma-go/pkg/rerankings"
+	assetfeed "github.com/amikos-tech/chroma-go/pkg/rerankings/assetfeed"
+)
+
+func main() {
+	query := "What is the capital of the United States?"
+	results := rerankings.FromTexts([]string{
+		"Carson City is the capital city of the American state of Nevada.",
+		"Washington, D.C. is the capital of the United States.",
+		"Capital punishment has existed in the United States since before it was a country.",
+	})
+
+	rf, err := assetfeed.NewRerankingFunction(assetfeed.WithEnvAPIKey(), assetfeed.WithTopN(2))
+	if err != nil {
+		fmt.Printf("Error creating AssetFeed reranking function: %s \n", err)
+		return
+	}
+
+	res, err := rf.Rerank(context.Background(), query, results)
+	if err != nil {
+		fmt.Printf("Error reranking: %s \n", err)
+		return
+	}
 	for _, rs := range res[rf.ID()] {
 		fmt.Printf("Rank: %f, Index: %d\n", rs.Rank, rs.Index)
 	}
