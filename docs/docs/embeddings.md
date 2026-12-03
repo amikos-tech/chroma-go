@@ -26,6 +26,7 @@ The following embedding wrappers are available:
 | [Perplexity](#perplexity)                                                         | Perplexity Embeddings.<br/> For more info see [Perplexity API docs](https://docs.perplexity.ai/api-reference/embeddings-post).                               |
 | [OpenRouter](#openrouter)                                                         | OpenRouter Embeddings (access 200+ models via unified API).<br/> For more info see [OpenRouter Docs](https://openrouter.ai/docs/features/embeddings).        |
 | [Twelve Labs](#twelve-labs)                                                       | Twelve Labs Multimodal Embeddings (text, image, audio, video).<br/> For more info see [Twelve Labs Docs](https://docs.twelvelabs.io/reference/create-embed). |
+| [AssetFeed](#assetfeed)                                                           | AssetFeed Embeddings.<br/> For more info see [AssetFeed Embeddings](https://assetfeed.com/models/embeddings). |
 
 **Sparse & Specialized Embedding Functions:**
 
@@ -665,6 +666,54 @@ func main() {
 	resp, err := ef.EmbedDocuments(context.Background(), documents)
 	if err != nil {
 		fmt.Printf("Error embedding documents: %s \n", err)
+	}
+	fmt.Printf("Embedding response: %v \n", resp)
+}
+```
+
+## AssetFeed
+
+To use AssetFeed embeddings, you will need an [API key](https://assetfeed.com/api-keys). See [pricing](https://assetfeed.com/pricing) and the [model page](https://assetfeed.com/models/embeddings).
+
+The default model is `assetfeed/assetfeed-embed-v1`. Output sizes are 1024, 512 or 256. A request takes up to 64 inputs; the client splits longer lists into several requests. `EmbedDocuments` sends `input_type` `document` and `EmbedQuery` sends `query`.
+
+Supported Embedding Function Options:
+
+- `WithAPIKey` - Set the API key directly.
+- `WithEnvAPIKey` - Use the `ASSETFEED_API_KEY` environment variable.
+- `WithAPIKeyFromEnvVar` - Use a custom environment variable for the API key.
+- `WithModel` - Set the model. Default is `assetfeed/assetfeed-embed-v1`.
+- `WithDimensions` - Set the output size: `1024`, `512` or `256`. Default is `1024`.
+- `WithBaseURL` - Set a custom API endpoint.
+- `WithHTTPClient` - Set a custom HTTP client.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	assetfeed "github.com/amikos-tech/chroma-go/pkg/embeddings/assetfeed"
+)
+
+func main() {
+	// Make sure that you have the `ASSETFEED_API_KEY` set in your environment
+	ef, err := assetfeed.NewEmbeddingFunction(
+		assetfeed.WithEnvAPIKey(),
+		assetfeed.WithDimensions(512),
+	)
+	if err != nil {
+		fmt.Printf("Error creating AssetFeed embedding function: %s \n", err)
+		return
+	}
+	resp, err := ef.EmbedDocuments(context.Background(), []string{
+		"Document 1 content here",
+		"Document 2 content here",
+	})
+	if err != nil {
+		fmt.Printf("Error embedding documents: %s \n", err)
+		return
 	}
 	fmt.Printf("Embedding response: %v \n", resp)
 }
