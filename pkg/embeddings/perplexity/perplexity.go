@@ -211,6 +211,9 @@ func (c *PerplexityClient) CreateEmbedding(ctx context.Context, req *CreateEmbed
 	httpReq.Header.Set("Content-Type", "application/json")
 	httpReq.Header.Set("User-Agent", chttp.ChromaGoClientUserAgent)
 	httpReq.Header.Set("Authorization", "Bearer "+c.APIKey.Value())
+	if httpReq.URL != nil && strings.EqualFold(httpReq.URL.Hostname(), "api.perplexity.ai") {
+		httpReq.Header.Set("X-Pplx-Integration", "chroma-go")
+	}
 
 	resp, err := c.client.Do(httpReq)
 	if err != nil {
